@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { ArrowUpRightIcon, MailIcon } from "@/components/icons";
+import { ArrowUpRightIcon, DownloadIcon, MailIcon } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
 import {
@@ -69,9 +70,17 @@ export default function Home() {
               View selected work
             </a>
 
+            <Link
+              href={PROFILE.resumeUrl}
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
+            >
+              <DownloadIcon className="h-4 w-4 text-[var(--accent)]" />
+              <span>Download Resume</span>
+            </Link>
+
             <CopyEmailButton email={PROFILE.email} />
 
-            <div className="flex items-center gap-4 pl-1 sm:ml-2">
+            <div className="flex items-center gap-4 pl-1 sm:ml-1">
               {PROFILE.socials.map((social) => (
                 <a
                   key={social.label}
@@ -90,10 +99,10 @@ export default function Home() {
           <dl className="mt-12 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-7 sm:grid-cols-3">
             <div>
               <dt className="font-mono text-xs text-[var(--text-muted)]">
-                Core Frontend
+                Production Frameworks
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--text)]">
-                React.js, Next.js, TypeScript &amp; Vue.js
+                SvelteKit, React.js, Vue.js &amp; Next.js
               </dd>
             </div>
             <div>

@@ -1,6 +1,7 @@
 /**
- * Central portfolio content & configuration populated from Abhinandan Kumar Singh's resume.
- * Frontend-heavy positioning across profile, skills, and experience; AI is scoped strictly to InterviewAI.
+ * Central portfolio content & configuration for Abhinandan Kumar Singh.
+ * - GitHub links point to https://github.com/abhi1906singh (update per-project repoUrl/liveUrl when published).
+ * - Replace `resumeUrl: "/resume"` with `"/resume.pdf"` if you add a static PDF at `public/resume.pdf`.
  */
 
 export type ProjectVisualType = "account" | "chat" | "interview";
@@ -12,6 +13,7 @@ export interface Project {
   category: string;
   year: string;
   visual: ProjectVisualType;
+  screenshot?: string;
   metrics: string;
   stack: string[];
   summary: string;
@@ -21,7 +23,7 @@ export interface Project {
     backend: string;
     infrastructure: string;
   };
-  highlights: string[];
+  contributions: string[];
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -47,13 +49,15 @@ export const PROFILE = {
   initials: "AKS",
   role: "Frontend & Full Stack Developer",
   location: "Noida, India · Open to Remote",
-  availability: "2.5+ years frontend & full-stack experience",
-  headline: "Crafting fast, accessible interfaces and scalable web applications.",
-  bio: "Frontend-focused Full Stack Developer with 2.5+ years of experience building scalable web applications using React.js, Next.js, TypeScript, and Vue.js. Skilled in reusable design systems, state architecture, WCAG 2.2 AA accessibility, and runtime performance optimization.",
+  availability: "2.5+ years production frontend experience",
+  headline: "Crafting accessible, high-performance interfaces and scalable web apps.",
+  bio: "Frontend-focused Full Stack Developer with 2.5+ years of production experience across SvelteKit, React.js, Vue.js, and Next.js—specializing in WCAG 2.2 AA accessibility, reusable component libraries, and frontend performance optimization.",
   email: "singhabhinandan634@gmail.com",
   phone: "+91 77048 89455",
+  resumeUrl: "/resume",
+  githubUrl: "https://github.com/abhi1906singh",
   socials: [
-    { label: "GitHub", href: "https://github.com" },
+    { label: "GitHub", href: "https://github.com/abhi1906singh" },
     { label: "LinkedIn", href: "https://linkedin.com" },
   ],
   education: {
@@ -69,7 +73,8 @@ export const PROJECTS: Project[] = [
   {
     slug: "interview-ai",
     title: "InterviewAI",
-    tagline: "AI-powered interview preparation platform with resume PDF parsing & tailored question generation",
+    tagline:
+      "AI-powered interview preparation platform with resume PDF parsing & tailored question generation",
     category: "Full-Stack & AI Capstone · Next.js",
     year: "2025",
     visual: "interview",
@@ -85,77 +90,77 @@ export const PROJECTS: Project[] = [
       "Supabase",
     ],
     summary:
-      "Developed an end-to-end AI-powered interview preparation platform using Next.js, TypeScript, and Tailwind CSS that parses candidate resume PDFs, extracts structured profile data, and generates automated interview questions backed by Clerk authentication and a PostgreSQL database.",
+      "Built an end-to-end interview preparation platform using Next.js, TypeScript, and Tailwind CSS. Candidates upload a resume PDF, review extracted structured skills and experience, and practice tailored technical interview questions persisted per user account.",
     featuredFull: true,
     architecture: {
       frontend:
-        "Built with Next.js, TypeScript, and Tailwind CSS featuring a clean resume upload flow, structured candidate profile preview, and interactive practice UI.",
+        "Next.js App Router + TypeScript + Tailwind CSS UI covering PDF upload validation, structured profile review, and interactive question-by-question sessions.",
       backend:
-        "Implemented server-side resume PDF parsing, structured candidate information extraction using AI, and automated interview question generation.",
+        "Server-side PDF text extraction and AI parsing pipeline converting unstructured resume content into structured JSON schemas for targeted question generation.",
       infrastructure:
-        "Integrated authentication and relational persistence using Clerk, Prisma ORM, and PostgreSQL hosted on Supabase.",
+        "Clerk authentication protecting user routes, paired with Prisma ORM and PostgreSQL hosted on Supabase to persist resumes and generated question sets.",
     },
-    highlights: [
-      "Developed an AI-powered interview preparation platform using Next.js, TypeScript, and Tailwind CSS.",
-      "Implemented resume PDF parsing and structured candidate information extraction using AI.",
-      "Built an automated interview question generation system based on extracted resume data.",
-      "Integrated authentication and PostgreSQL database using Clerk, Prisma, and Supabase.",
+    contributions: [
+      "Designed and built the complete Next.js, TypeScript, and Tailwind CSS frontend flow from PDF upload to interactive practice sessions.",
+      "Implemented server-side resume PDF parsing and structured candidate information extraction using AI.",
+      "Built the automated interview question generation pipeline conditioned on parsed skills, projects, and role context.",
+      "Integrated user authentication and relational persistence using Clerk, Prisma ORM, and Supabase PostgreSQL.",
     ],
-    liveUrl: "https://example.com/interview-ai",
-    repoUrl: "https://github.com",
+    liveUrl: "https://interview-ai-chi-five.vercel.app/",
+    repoUrl: "https://github.com/abhi1906singh/InterviewAI",
   },
   {
     slug: "account-management-app",
     title: "Account Management Application",
     tagline: "Accessible multi-factor account portal with dark & light themes",
-    category: "Frontend · UI & Accessibility",
+    category: "Frontend · UI & Security",
     year: "2024",
     visual: "account",
-    metrics: "MFA security flows · Persistent dark/light theming",
+    metrics: "MFA verification UI · Persistent light/dark theme tokens",
     stack: ["React.js", "Next.js", "TypeScript", "REST APIs", "Theming"],
     summary:
-      "Built a scalable account management interface using React.js and Next.js with reusable UI components, multi-factor authentication (MFA) flows, and accessible dark/light theme support.",
+      "Built a modular account management interface in React.js and Next.js featuring reusable form primitives, multi-factor authentication (MFA) verification steps, and accessible dark/light theme switching.",
     architecture: {
       frontend:
-        "Reusable, scalable React.js & Next.js component library with persistent dark/light theming and consistent accessibility patterns.",
+        "Componentized React.js & Next.js architecture using shared form controls, optimistic UI feedback, and CSS custom-property theme tokens.",
       backend:
-        "REST API integration for multi-factor authentication (MFA) verification, account settings workflows, and live profile updates.",
+        "Typed REST API client handling MFA enrollment/verification challenges, profile updates, and session state synchronization.",
       infrastructure:
-        "Systematic UI, functional, and integration debugging to ensure predictable dynamic state updates and cross-browser stability.",
+        "Resolved state-sync edge cases and UI/integration regressions across responsive breakpoints and theme transitions.",
     },
-    highlights: [
-      "Developed an account management application using React.js and Next.js with reusable and scalable UI components.",
-      "Implemented multi-factor authentication (MFA) user flows to strengthen account security and protect access.",
-      "Built and maintained dark and light theme support ensuring consistent UI and accessibility across every view.",
-      "Integrated REST APIs for account workflows, handling dynamic data updates, frontend state, and UI bug resolution.",
+    contributions: [
+      "Built reusable, scalable React.js and Next.js UI components for profile settings, security controls, and form validation.",
+      "Implemented multi-factor authentication (MFA) verification screens and error-recovery states to safeguard user access.",
+      "Developed and maintained accessible dark and light themes with consistent contrast across all views.",
+      "Integrated REST API workflows, managed dynamic client state, and resolved cross-browser UI and integration bugs.",
     ],
   },
   {
     slug: "realtime-chat-app",
     title: "Real-Time Chat Application",
-    tagline: "High-concurrency Next.js messaging UI with debounced smart reply bar",
+    tagline: "Next.js messaging interface with debounced smart-reply bar",
     category: "Frontend · Real-Time UI",
     year: "2025",
     visual: "chat",
-    metrics: "1k+ daily active users · 60% fewer API requests",
+    metrics: "1k+ DAU · 60% fewer redundant requests via debouncing",
     stack: ["Next.js", "React.js", "TypeScript", "API Routes", "Debouncing"],
     summary:
-      "Architected and built a real-time Next.js chat interface serving 1k+ daily active users with a debounced quick-reply bar, rolling message context state, and responsive interaction design.",
+      "Architected a real-time Next.js chat interface handling active daily traffic (1k+ DAU) with a rolling 5-message context window and a debounced 3-chip quick-reply bar that trims redundant requests by 60%.",
     architecture: {
       frontend:
-        "Responsive Next.js & React messaging UI with custom debouncing that triggers suggestion requests only when new messages arrive.",
+        "Low-latency React/Next.js message thread with stable scroll anchoring, keyboard-friendly reply chips, and client-side debounce timers.",
       backend:
-        "Next.js API routes managing rolling 5-message conversation context, request validation, and secure server-side integration.",
+        "Next.js API route handlers validating conversation payloads, trimming context to the last 5 messages, and securing server credentials.",
       infrastructure:
-        "Reduced unnecessary network calls by 60% through client-side debouncing and clean state synchronization.",
+        "Debounce gating ensures suggestion requests fire only on new incoming messages, preventing duplicate calls during burst typing (~60% reduction).",
     },
-    highlights: [
-      "Architected and built a real-time chat application using Next.js serving 1k+ daily active users.",
-      "Designed a custom debouncing mechanism that fires contextual reply requests only on new incoming messages, cutting API calls by 60%.",
-      "Managed rolling conversation history (last 5 messages) cleanly in frontend state and Next.js API routes.",
-      "Delivered a crisp 3-chip quick-reply bar that keeps keyboard and mobile messaging fluid without layout shifts.",
+    contributions: [
+      "Architected the real-time Next.js messaging UI and responsive 3-option quick-reply bar without layout shifts.",
+      "Implemented client-side debouncing so contextual requests trigger only when new messages arrive, cutting redundant API calls by ~60%.",
+      "Built Next.js API route handlers to validate payloads and slice rolling conversation history to the latest 5 messages.",
+      "Tuned state updates and memoization to keep active threads (1k+ DAU) smooth on both desktop and mobile viewports.",
     ],
-    liveUrl: "https://example.com/chat-app",
+    liveUrl: "https://www.business-in-a-box.com/",
   },
 ];
 
@@ -163,14 +168,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     label: "Frontend & UI Engineering",
     description:
-      "Component libraries, WCAG 2.2 AA accessibility, and responsive interface architecture.",
+      "Production component libraries, WCAG 2.2 AA accessibility, and responsive interfaces.",
     items: [
+      "SvelteKit",
       "React.js",
       "Next.js",
+      "Vue.js",
       "TypeScript",
       "JavaScript",
-      "Vue.js",
-      "SvelteKit",
       "Tailwind CSS",
       "WCAG 2.2 AA & ARIA",
       "Design Systems",
@@ -179,7 +184,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     label: "State, Performance & Testing",
     description:
-      "Predictable client state, bundle optimization, and automated frontend testing.",
+      "Predictable client state, bundle optimization, and automated component testing.",
     items: [
       "Redux Toolkit",
       "Zustand",
@@ -193,9 +198,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    label: "Backend, Data & Cloud",
+    label: "Backend, Data & Delivery",
     description:
-      "API integration, relational schemas, auth flows, and reliable CI/CD delivery.",
+      "REST integration, relational modeling, authentication, and CI/CD pipelines.",
     items: [
       "Node.js",
       "Express.js",
@@ -217,12 +222,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Vanilla Networks Private Limited",
     location: "Kerala",
     summary:
-      "Led frontend accessibility compliance and component architecture for a SvelteKit UI library while delivering low-latency, interactive web interfaces.",
+      "Owned SvelteKit UI library accessibility (WCAG 2.2 AA) and responsive web interfaces engineered for sub-2-second response times.",
     highlights: [
-      "Audited and enhanced ARIA compliance across a SvelteKit component library to meet WCAG 2.2 AA accessibility standards.",
-      "Implemented deterministic focus management, keyboard navigation patterns, and ARIA live regions for screen-reader announcements across shared UI components.",
-      "Built responsive search and conversational web interfaces engineered for sub-2-second response times and smooth frontend state updates.",
-      "Collaborated on automated document-processing workflows that kept customer-facing knowledge views fast and accurate.",
+      "Audited and refactored ARIA semantics across a shared SvelteKit component library, standardizing accessible patterns for dialogs, menus, and form controls.",
+      "Implemented deterministic focus management, keyboard navigation traps/restoration, and ARIA live regions to achieve WCAG 2.2 AA compliance.",
+      "Built and tuned interactive search and conversational web UIs designed for sub-2-second perceived response times and smooth state transitions.",
     ],
     stack: ["SvelteKit", "TypeScript", "WCAG 2.2 AA", "ARIA", "Focus Management"],
   },
@@ -232,12 +236,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Excellence Technologies",
     location: "Noida",
     summary:
-      "Built reusable UI design systems, tuned runtime bundle performance, and partnered with product teams to ship features faster.",
+      "Built reusable React.js, Vue.js, and Next.js component systems, tuned bundle performance, and partnered with product teams on delivery speed.",
     highlights: [
-      "Built reusable UI components and design systems, reducing development time by 35% through component reuse.",
-      "Optimized application performance by 25% through code splitting, lazy loading, and component-level refactoring.",
-      "Collaborated with PMs and tech leads to streamline sprints, reducing delivery timelines by 20%.",
+      "Engineered reusable React.js, Vue.js, and Next.js UI components and shared design system primitives, cutting feature development time by 35%.",
+      "Improved application load and runtime performance by 25% through route-based code splitting, lazy loading, and component-level refactoring.",
+      "Partnered with PMs and tech leads on sprint scoping and UI reviews, shortening feature delivery timelines by 20%.",
     ],
-    stack: ["React.js", "Next.js", "TypeScript", "Design Systems", "Code Splitting"],
+    stack: ["React.js", "Vue.js", "Next.js", "TypeScript", "Code Splitting"],
   },
 ];

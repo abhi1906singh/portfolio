@@ -36,7 +36,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           >
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:items-start">
               <div className="lg:col-span-2">
-                <ProjectVisual type={project.visual} />
+                <ProjectVisual
+                  type={project.visual}
+                  screenshot={project.screenshot}
+                  title={project.title}
+                />
 
                 <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                   <span className="font-mono text-[var(--accent)]">
@@ -71,7 +75,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-medium text-white dark:text-[#0c0d10] transition-colors hover:bg-[var(--accent-hover)]"
                     >
-                      Live
+                      Live Demo
                       <ArrowUpRightIcon className="h-3.5 w-3.5" />
                     </a>
                   )}
@@ -91,7 +95,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     onClick={() => openProject(project)}
                     className="text-xs font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] cursor-pointer"
                   >
-                    Open modal →
+                    Inspect details →
                   </button>
                 </div>
               </div>
@@ -103,13 +107,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                    Key Implementation
+                    Specific Contributions
                   </h4>
                   <ul className="mt-2.5 space-y-2 text-sm text-[var(--text-secondary)]">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-2.5">
+                    {project.contributions.map((item) => (
+                      <li key={item} className="flex gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                        <span>{highlight}</span>
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -158,7 +162,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   onClick={() => openProject(project)}
                   className="block w-full text-left cursor-pointer"
                 >
-                  <ProjectVisual type={project.visual} />
+                  <ProjectVisual
+                    type={project.visual}
+                    screenshot={project.screenshot}
+                    title={project.title}
+                  />
 
                   <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                     <span className="font-mono">{project.category}</span>
@@ -173,6 +181,15 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     {project.summary}
                   </p>
                 </button>
+
+                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {project.contributions.slice(0, 2).map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="mt-5 border-t border-[var(--border)]/70 pt-4">
@@ -193,7 +210,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     onClick={() => openProject(project)}
                     className="text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] cursor-pointer"
                   >
-                    Architecture &amp; details →
+                    Architecture &amp; contributions →
                   </button>
 
                   <div className="flex items-center gap-3 text-xs font-medium text-[var(--text-muted)]">
@@ -301,14 +318,19 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               </div>
             </div>
 
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
-              {activeProject.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                Specific Contributions
+              </h4>
+              <ul className="mt-2.5 space-y-2 text-sm text-[var(--text-secondary)]">
+                {activeProject.contributions.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div className="mt-5 flex flex-wrap gap-1.5">
               {activeProject.stack.map((tech) => (

@@ -1,91 +1,130 @@
+import Image from "next/image";
 import type { ProjectVisualType } from "@/data/portfolio";
 
 interface ProjectVisualProps {
   type: ProjectVisualType;
+  screenshot?: string;
+  title?: string;
 }
 
-export function ProjectVisual({ type }: ProjectVisualProps) {
+export function ProjectVisual({ type, screenshot, title }: ProjectVisualProps) {
+  if (screenshot) {
+    return (
+      <div className="relative h-40 w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]">
+        <Image
+          src={screenshot}
+          alt={title ? `${title} interface preview` : "Project preview"}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-muted)]/70"
+      className="relative flex h-36 w-full flex-col justify-between overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0)",
-          backgroundSize: "16px 16px",
-        }}
-      />
+      {/* Subtle window chrome */}
+      <div className="flex items-center justify-between border-b border-[var(--border)]/70 pb-2">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+          <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+        </div>
+        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+          {type === "interview"
+            ? "interview-ai-chi-five.vercel.app"
+            : type === "account"
+              ? "account / security-mfa"
+              : "business-in-a-box.com"}
+        </span>
+      </div>
+
+      {type === "interview" && (
+        <div className="mt-2.5 grid flex-1 grid-cols-5 gap-2.5 text-[10px]">
+          <div className="col-span-2 flex flex-col justify-between rounded-md border border-[var(--border)] bg-[var(--surface)] p-2">
+            <div>
+              <span className="font-mono text-[9px] text-[var(--accent)]">
+                PARSED PDF
+              </span>
+              <p className="mt-1 font-medium text-[var(--text)] truncate">
+                resume.pdf
+              </p>
+            </div>
+            <div className="space-y-1">
+              <div className="h-1.5 w-full rounded bg-[var(--surface-muted)]" />
+              <div className="h-1.5 w-3/4 rounded bg-[var(--surface-muted)]" />
+            </div>
+          </div>
+
+          <div className="col-span-3 flex flex-col justify-between rounded-md border border-[var(--border)] bg-[var(--surface)] p-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[9px] text-[var(--text-muted)]">
+                TAILORED QUESTIONS
+              </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            </div>
+            <div className="space-y-1.5">
+              <div className="rounded bg-[var(--accent-soft)] px-2 py-1 font-mono text-[9px] text-[var(--accent)] truncate">
+                1. Explain Next.js SSR vs RSC...
+              </div>
+              <div className="rounded bg-[var(--surface-muted)] px-2 py-1 font-mono text-[9px] text-[var(--text-secondary)] truncate">
+                2. Prisma indexing &amp; Auth flow...
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {type === "account" && (
-        <svg viewBox="0 0 260 96" className="relative h-24 w-60 text-[var(--accent)]">
-          <rect
-            x="24"
-            y="14"
-            width="212"
-            height="68"
-            rx="8"
-            fill="var(--surface)"
-            stroke="var(--border-strong)"
-          />
-          <circle cx="52" cy="40" r="11" fill="currentColor" opacity="0.18" />
-          <circle cx="52" cy="40" r="5" fill="currentColor" />
-          <line x1="74" y1="34" x2="144" y2="34" stroke="var(--border-strong)" strokeWidth="3" strokeLinecap="round" />
-          <line x1="74" y1="46" x2="120" y2="46" stroke="var(--text-muted)" strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
-          {/* Theme toggle + MFA pill motif */}
-          <rect x="172" y="27" width="48" height="16" rx="8" fill="var(--surface-muted)" stroke="var(--border-strong)" />
-          <circle cx="208" cy="35" r="5" fill="currentColor" />
-          <rect x="42" y="60" width="64" height="10" rx="5" fill="var(--surface-muted)" />
-          <rect x="114" y="60" width="44" height="10" rx="5" fill="currentColor" opacity="0.22" />
-        </svg>
+        <div className="mt-2.5 flex flex-1 flex-col justify-between rounded-md border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[10px]">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="h-5 w-5 rounded-full bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]/40" />
+              <div>
+                <p className="font-medium text-[var(--text)] leading-none">
+                  Two-Factor Auth
+                </p>
+                <p className="mt-0.5 font-mono text-[9px] text-[var(--accent)] leading-none">
+                  MFA Verified
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
+              Light / Dark
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 pt-2">
+            <div className="h-4 rounded bg-[var(--surface-muted)]" />
+            <div className="h-4 rounded bg-[var(--surface-muted)]" />
+            <div className="h-4 rounded bg-[var(--accent-soft)]" />
+          </div>
+        </div>
       )}
 
       {type === "chat" && (
-        <svg viewBox="0 0 260 96" className="relative h-24 w-60 text-[var(--accent)]">
-          <rect
-            x="22"
-            y="12"
-            width="216"
-            height="72"
-            rx="8"
-            fill="var(--surface)"
-            stroke="var(--border-strong)"
-          />
-          {/* Incoming message */}
-          <rect x="36" y="22" width="108" height="14" rx="7" fill="var(--surface-muted)" stroke="var(--border-strong)" />
-          {/* Reply message */}
-          <rect x="130" y="42" width="94" height="14" rx="7" fill="currentColor" opacity="0.16" stroke="currentColor" strokeWidth="0.9" />
-          {/* 3 AI contextual suggestion chips */}
-          <rect x="36" y="63" width="54" height="12" rx="6" fill="currentColor" opacity="0.2" />
-          <rect x="96" y="63" width="60" height="12" rx="6" fill="var(--surface-muted)" stroke="var(--border-strong)" />
-          <rect x="162" y="63" width="54" height="12" rx="6" fill="var(--surface-muted)" stroke="var(--border-strong)" />
-        </svg>
-      )}
-
-      {type === "interview" && (
-        <svg viewBox="0 0 260 96" className="relative h-24 w-60 text-[var(--accent)]">
-          {/* Resume PDF card */}
-          <rect x="20" y="18" width="62" height="60" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
-          <line x1="31" y1="32" x2="64" y2="32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="31" y1="44" x2="70" y2="44" stroke="var(--border-strong)" strokeWidth="2" strokeLinecap="round" />
-          <line x1="31" y1="54" x2="62" y2="54" stroke="var(--border-strong)" strokeWidth="2" strokeLinecap="round" />
-          <line x1="31" y1="64" x2="56" y2="64" stroke="var(--border-strong)" strokeWidth="2" strokeLinecap="round" />
-
-          {/* Flow connector */}
-          <path d="M84 48 L108 48" stroke="currentColor" strokeWidth="1.75" strokeDasharray="3 3" />
-          <circle cx="109" cy="48" r="3" fill="currentColor" />
-
-          {/* AI Question cards */}
-          <rect x="116" y="16" width="124" height="28" rx="6" fill="var(--surface)" stroke="currentColor" />
-          <circle cx="129" cy="30" r="3.5" fill="currentColor" />
-          <line x1="139" y1="30" x2="224" y2="30" stroke="var(--border-strong)" strokeWidth="2.5" strokeLinecap="round" />
-
-          <rect x="116" y="52" width="124" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)" />
-          <circle cx="129" cy="66" r="3.5" fill="var(--border-strong)" />
-          <line x1="139" y1="66" x2="212" y2="66" stroke="var(--border-strong)" strokeWidth="2.5" strokeLinecap="round" />
-        </svg>
+        <div className="mt-2.5 flex flex-1 flex-col justify-between rounded-md border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[10px]">
+          <div className="space-y-1.5">
+            <div className="w-3/4 rounded-md bg-[var(--surface-muted)] px-2 py-1 text-[9px] text-[var(--text-secondary)] truncate">
+              Can we deploy the hotfix before 5 PM?
+            </div>
+            <div className="ml-auto w-2/3 rounded-md bg-[var(--accent-soft)] px-2 py-1 text-[9px] text-[var(--accent)] truncate">
+              Yes — CI checks are green.
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 pt-1.5 font-mono text-[9px]">
+            <span className="rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2 py-0.5 text-[var(--accent)]">
+              On it
+            </span>
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 text-[var(--text-secondary)]">
+              Deploying now
+            </span>
+            <span className="ml-auto text-[var(--text-muted)]">debounced</span>
+          </div>
+        </div>
       )}
     </div>
   );
